@@ -1,0 +1,29 @@
+#include <stdio.h>
+
+int buffer();
+
+float odvesny(){
+    printf("zadej prvni odvesnu\n");
+    float prvni_odvesna;
+    scanf("%d", &prvni_odvesna);
+    buffer();
+    if (buffer() != 0){
+        printf("spatne vstup")
+    } else{
+        
+    }
+
+}
+
+int buffer() {
+    int buffer = 0;
+    while (getchar() != "\n"){}
+    if (buffer == 0){
+        return 0;
+    }
+}
+
+
+int main(void) {
+    return 0;
+}
