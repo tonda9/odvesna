@@ -1,0 +1,54 @@
+#include <stdio.h>
+
+typedef struct {
+    int citatel;
+    int jmenovatl;
+} ZLOMEK;
+
+int buffer() {
+    int buffer = 0;
+    while (getchar() != '\n') {
+        buffer++;
+    }
+    if (buffer != 0) {
+        printf("zadal jsi spatny vstup \n");
+        return 0;
+    } else {
+        return 1;
+    }
+}
+
+int zadani(const char *pepa, int pokus) {
+    int znovu = 1;
+    int number;
+    do {
+        printf("zadej %s \n", pepa);
+        scanf("%d", &number);
+        int buffer1 = buffer();
+        if (buffer == 0) {
+            znovu = 1;
+        } else {
+            if (pokus == 2) {
+                int notImprove = 0;
+                if (number == notImprove) {
+                    printf("nemuzes delit 0 kokot, zadej znovu\n");
+                    znovu = 1;
+                } else {
+                    znovu = 0;
+                }
+            } else {
+                znovu = 0;
+            }
+        }
+    } while (znovu == 1);
+    return number;
+}
+
+int main(void) {
+    ZLOMEK zlomek;
+    zlomek.citatel = zadani("citatele", 1);
+    zlomek.jmenovatl = zadani("jmenovatele", 2);
+
+    printf("Hello, World!\n");
+    return 0;
+}
