@@ -3,6 +3,8 @@
 typedef struct {
     int citatel;
     int jmenovatl;
+    int citatel2;
+    int jmenovatl2;
 } ZLOMEK;
 
 int buffer() {
@@ -18,11 +20,11 @@ int buffer() {
     }
 }
 
-int zadani(const char *pepa, int pokus) {
+int zadani(const char *pepa, int pokus, const char *pocet) {
     int znovu = 1;
     int number;
     do {
-        printf("zadej %s \n", pepa);
+        printf("zadej %s %s zlomku \n", pepa, pocet);
         scanf("%d", &number);
         int buffer1 = buffer();
         if (buffer == 0) {
@@ -44,11 +46,77 @@ int zadani(const char *pepa, int pokus) {
     return number;
 }
 
+float prevod(ZLOMEK z) {
+    return (float) z.citatel / (float) z.jmenovatl;
+}
+
+int printer(ZLOMEK z) {
+    printf("Zadal jsi zlomek %d / %d \n ", z.citatel, z.jmenovatl);
+}
+
+int vypis_tabulky() {
+    printf("Co chces s timto zlomkem udelat: 1 - prevest na desetine cislo \n"
+        "                                       2 - secist z dalsim zlomkem \n"
+        "                                       3 - odecist z dalsim zlomkem \n"
+        "                                       4 - vynasobit z dalsim zlomkem \n"
+        "                                       5 - zadat novy zlomek \n"
+        "                                       6 - ukoncit program \n");
+    int chose;
+    int znovu = 0;
+    scanf("%d", &chose);
+    int buffer1 = buffer();
+    if (buffer1 == 0) {
+        znovu = 1;
+    }else {
+        return chose;
+    }
+}
+
+
+
+int vypocet(ZLOMEK z) {
+    int celek;
+    int i;
+    while (z.jmenovatl / z.jmenovatl2 != 0) {
+        i ++;
+        z.jmenovatl *= i; 
+    }
+    
+
+    
+    int spolecnyJmenovatel= z.jmenovatl * z.citatel;
+    int nasobeni1 = z.citatel * z.jmenovatl2;
+    int nasobeni2 = z.citatel2 * z.jmenovatl;
+    int celkovySoucet = nasobeni1 + nasobeni2;
+    if (celkovySoucet) {
+        
+    }
+    printf("celkovy soucet je %d / %d", celkovySoucet, spolecnyJmenovatel );
+}
+
+
 int main(void) {
     ZLOMEK zlomek;
-    zlomek.citatel = zadani("citatele", 1);
-    zlomek.jmenovatl = zadani("jmenovatele", 2);
+    zlomek.citatel = zadani("citatele", 1, "prvniho");
+    zlomek.jmenovatl = zadani("jmenovatele", 2, "prvniho");
+    printer(zlomek);
+    int vyber = vypis_tabulky();
+    switch (vyber) {
+        case 1:
+            float prevedeno = prevod(zlomek);
+            printf("desetine cislo je: %f \n", prevedeno);
+            break;
+        case 2:
+            zlomek.citatel2 = zadani("citatele", 1, "druheho");
+            zlomek.jmenovatl2 = zadani("jmenovatele", 2, "druheho");
+            vypocet(zlomek);
+            break;
+            case 3:
+            zlomek.citatel2 = zadani("citatele", 1, "druheho");
+            zlomek.jmenovatl2 = zadani("jmenovatele", 2, "druheho");
+            break;
+    }
 
-    printf("Hello, World!\n");
+
     return 0;
 }
