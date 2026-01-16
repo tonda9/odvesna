@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 
 typedef struct {
@@ -75,25 +76,36 @@ int vypis_tabulky() {
 
 
 int vypocet(ZLOMEK z) {
-    int celek;
-    int i;
-    while (z.jmenovatl / z.jmenovatl2 != 0) {
-        i ++;
-        z.jmenovatl *= i; 
-    }
-    
-
-    
-    int spolecnyJmenovatel= z.jmenovatl * z.citatel;
-    int nasobeni1 = z.citatel * z.jmenovatl2;
-    int nasobeni2 = z.citatel2 * z.jmenovatl;
-    int celkovySoucet = nasobeni1 + nasobeni2;
-    if (celkovySoucet) {
-        
-    }
-    printf("celkovy soucet je %d / %d", celkovySoucet, spolecnyJmenovatel );
+        int i = 1;
+        int spolecnyJmenovatel = z.jmenovatl;
+        while (spolecnyJmenovatel % z.jmenovatl2 != 0) {
+            i++;
+            spolecnyJmenovatel = z.jmenovatl * i;
+        }
+        int novyCitatel =
+            z.citatel * (spolecnyJmenovatel / z.jmenovatl) +
+            z.citatel2 * (spolecnyJmenovatel / z.jmenovatl2);
+        printf("celkovy soucet je %d / %d\n",novyCitatel, spolecnyJmenovatel);
 }
 
+
+int odecet(ZLOMEK z) {
+    int i = 1;
+    int spolecnyJmenovatel = z.jmenovatl;
+    while (spolecnyJmenovatel % z.jmenovatl2 != 0) {
+        i++;
+        spolecnyJmenovatel = z.jmenovatl * i;
+    }
+    int novyCitatel = z.citatel * (spolecnyJmenovatel / z.jmenovatl) - z.citatel2 * (spolecnyJmenovatel / z.jmenovatl2);
+    printf("celkovy soucet je %d / %d\n",novyCitatel, spolecnyJmenovatel);
+}
+
+int nasobeni(ZLOMEK z) {
+    int cita = z.citatel * z.citatel2;
+    int jmen = z.jmenovatl * z.jmenovatl2;
+    printf("Nasobek zlomku je %d /%d", cita, jmen);
+    
+}
 
 int main(void) {
     ZLOMEK zlomek;
@@ -114,7 +126,10 @@ int main(void) {
             case 3:
             zlomek.citatel2 = zadani("citatele", 1, "druheho");
             zlomek.jmenovatl2 = zadani("jmenovatele", 2, "druheho");
+            odecet(zlomek);
             break;
+            case 4:
+
     }
 
 
